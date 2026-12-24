@@ -1,0 +1,56 @@
+{
+  "expo": {
+    "name": "Mes Médicaments - دوياتي",
+    "slug": "dweyeti",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "automatic",
+    "scheme": "dweyeti",
+    "newArchEnabled": true,
+    "splash": {
+      "resizeMode": "contain",
+      "backgroundColor": "#14583a"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "tn.dweyeti.app",
+      "infoPlist": {
+        "CFBundleDisplayName": "Mes Médicaments",
+        "UIBackgroundModes": [
+          "remote-notification"
+        ],
+        "LSApplicationQueriesSchemes": [
+          "whatsapp"
+        ]
+      }
+    },
+    "android": {
+      "package": "tn.dweyeti.app",
+      "adaptiveIcon": {
+        "backgroundColor": "#14583a"
+      },
+      "permissions": [
+        "POST_NOTIFICATIONS",
+        "SCHEDULE_EXACT_ALARM",
+        "VIBRATE",
+        "RECEIVE_BOOT_COMPLETED"
+      ]
+    },
+    "plugins": [
+      [
+        "expo-notifications",
+        {
+          "color": "#14583a",
+          "sounds": []
+        }
+      ],
+      "expo-localization",
+      "expo-font"
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "df71ce29-34d0-4277-bf70-c50290cf6dff"
+      }
+    }
+  }
+}

@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dweyeti دوياتي</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;700&family=Newsreader:ital,wght@0,500;1,500&family=Noto+Sans+Arabic:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#3f3a34;--rose:#ebd3d3;--berry:#8f5560;--sage:#d5ddcd;--moss:#53684a}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 'DM Sans','Noto Sans Arabic',sans-serif;color:var(--ink);background:#f5f1ea}
+main{max-width:1040px;margin:auto;padding:24px;display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+header{grid-column:1/-1;border-bottom:1px solid #cfc7bb;padding-bottom:14px}
+h1,h2,#hello{font-family:Newsreader,'Noto Sans Arabic',serif;font-weight:500}
+h1{font-size:clamp(2.4rem,7vw,4rem);line-height:1.05;margin:0}
+h2{font-size:2rem;line-height:1.1;margin:0 0 14px;border-bottom:1px solid #0002;padding-bottom:12px}
+#hello{font-style:italic;font-size:1.2rem}
+section{border-radius:22px;padding:22px;min-width:0;background:var(--rose);border-left:8px solid var(--berry)}
+section:nth-of-type(2){background:var(--sage);border-left:0;border-right:8px solid var(--moss)}
+section:nth-of-type(3){background:#fbf9f5;border:1px solid #d8d0c4}
+.orb{display:inline-block;width:14px;height:14px;border-radius:50%;background:var(--berry);margin-right:8px}
+.talk .orb{animation:s .8s ease-in-out infinite alternate}@keyframes s{to{transform:scale(1.8)}}
+@media(prefers-reduced-motion:reduce){.talk .orb{animation:none}}
+input,button,.btn{font:inherit;min-height:46px;padding:10px 14px;border-radius:6px;border:1px solid #cfc7bb;background:#fffdf9;color:var(--ink)}
+input{width:100%;margin:4px 0}
+button,.btn{cursor:pointer;text-decoration:none;display:inline-block}
+.go{background:var(--ink);border-color:var(--ink);color:#fffdf9}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.item{border-top:1px solid #0002;padding:10px 0}
+iframe{width:100%;height:280px;margin:10px 0;border:8px solid #fffdf9;border-radius:14px}
+#chat{height:300px;overflow:auto;display:flex;flex-direction:column;gap:8px}
+#chat p{margin:0;padding:8px 14px;border-radius:14px;background:var(--sage);max-width:85%;white-space:pre-wrap;unicode-bidi:plaintext}
+#chat p.me{align-self:flex-end;background:var(--rose)}
+small{display:block;margin-top:8px}.night{color:#8a3b12;font-weight:700}
+
+html{scroll-behavior:smooth}
+nav{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:16px 6vw;background:#f5f1eacc;backdrop-filter:blur(16px);font-size:1.05rem}
+nav a{color:inherit;text-decoration:none;margin-left:22px}
+header{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(360px,100%),1fr));align-items:center;gap:30px;padding:50px 6vw;border:0;background:linear-gradient(120deg,#f5f1ea 40%,#ebd3d3)}
+header h1{font-size:clamp(2.6rem,5.5vw,5rem)}header svg{width:100%;max-height:460px}
+header .btn{margin:4px;border-radius:40px;padding:14px 24px}
+main{display:block;max-width:none;padding:0}
+section,section:nth-of-type(2),section:nth-of-type(3){border:0;border-radius:0;padding:70px max(6vw,calc((100% - 1100px)/2))}
+section{scroll-margin-top:60px}
+section h2{font-size:clamp(2.2rem,4vw,3.2rem);border:0}
+button,.btn{border-radius:40px}
+#meds .item,#list .item{background:#fffaf4;border:0;border-radius:18px;padding:14px 18px;margin:10px 0}
+iframe{height:440px;border-radius:28px}
+footer{text-align:center;padding:40px;background:#3f3a34;color:#fffaf4}
+
+#now{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:30px;align-items:center;background:#3f3a34;color:#fffaf4}
+#next{font:500 2.2rem/1.2 Newsreader,serif;margin-bottom:16px}.big{font-size:1.4rem;padding:18px 30px}
+#now .go{background:#d5ddcd;color:#2c3a24}#dial{width:100%;max-width:320px;fill:#fffaf4}
+#week{display:flex;gap:10px;align-items:flex-end;height:160px}#week div{flex:1;text-align:center}#week i{display:block;background:#ebd3d3;border-radius:20px;min-height:8px}
+#dock{position:fixed;bottom:14px;right:14px;z-index:9;display:flex;gap:8px}.sos{background:#b42318;color:#fff;border-color:#b42318}
+footer{padding-bottom:100px}body.xl{zoom:1.25}
+
+#holo{position:fixed;z-index:20;width:270px;padding:18px;pointer-events:none;border-radius:22px;color:#eafff8;background:#14262ad9;backdrop-filter:blur(18px) saturate(1.6);border:1px solid #9ff5df88;box-shadow:0 0 36px #6fe8cc66,inset 0 0 24px #6fe8cc22;opacity:0;transform:perspective(600px) rotateX(25deg) scale(.85);transition:opacity .2s,transform .25s}
+#holo.on{opacity:1;transform:none}#holo b{display:block;font-size:1.2rem;margin-bottom:6px}
+#holo::after{content:"";position:absolute;left:14px;right:14px;top:0;height:2px;background:linear-gradient(90deg,transparent,#9ff5df,transparent);animation:scan 2s linear infinite}
+@keyframes scan{to{top:100%}}
+@media(prefers-reduced-motion:reduce){#holo{transition:none}#holo::after{display:none}}
+nav select{font:inherit;border-radius:20px;padding:6px 10px}@media(max-width:600px){nav a{margin:0 10px 0 0}#holo{width:220px}header,section{padding-left:18px!important;padding-right:18px!important}}
+
+:root{--ink:#e9f7ff;--sage:#163f43;--rose:#3a2148}
+body{background:#070b1a;background-image:radial-gradient(circle at 15% 10%,#3b1d6b88,transparent 40%),radial-gradient(circle at 90% 60%,#0b6b6b77,transparent 45%);background-attachment:fixed}
+nav{background:#070b1acc;border-bottom:1px solid #6ff5e055}
+header{background:none}main{perspective:1200px}
+section,section:nth-of-type(n),#now{margin:28px auto;width:92%;border-radius:32px;border:1px solid #8ffff044;background:linear-gradient(145deg,#ffffff14,#ffffff05);box-shadow:0 30px 60px #0008,inset 0 1px 0 #fff3;backdrop-filter:blur(14px);transition:transform .2s}
+input,button,.btn,nav select{background:#101a33;color:#e9f7ff;border-color:#6ff5e066}
+button,.btn{box-shadow:0 5px 0 #02040b}button:active,.btn:active{transform:translateY(4px);box-shadow:0 1px 0 #02040b}
+.go,#now .go{background:linear-gradient(120deg,#6ff5e0,#b99bff);color:#070b1a;border:0}.sos{background:#c4213f}
+h1,h2{text-shadow:0 0 24px #6ff5e066}
+#meds .item,#list .item,#chat p{background:#ffffff12}#chat p.me{background:#b99bff33}
+iframe{border-color:#163f43}footer{background:#03050d}
+#orb3d{width:100%;max-width:520px;aspect-ratio:1;margin:auto}
+
+body.light{--ink:#14233a;--sage:#d6f5ee;--rose:#ece2ff;background-color:#f3f8ff;background-image:radial-gradient(circle at 15% 10%,#d9c8ff99,transparent 40%),radial-gradient(circle at 90% 60%,#b5f1e499,transparent 45%)}
+.light nav{background:#f3f8ffcc}
+.light section,.light section:nth-of-type(n),.light #now{background:linear-gradient(145deg,#ffffffd9,#ffffff80);color:var(--ink);border-color:#7aa8d855;box-shadow:0 24px 50px #3a5a8a26}
+.light input,.light button,.light .btn,.light nav select{background:#fff;color:#14233a;border-color:#8bb8d8}
+.light button,.light .btn{box-shadow:0 5px 0 #b9cbe0}
+.light .go,.light #now .go{background:linear-gradient(120deg,#6ff5e0,#b99bff)}.light .sos{background:#c4213f;color:#fff}
+.light h1,.light h2{text-shadow:0 4px 18px #8a6fe044}
+.light #dial{fill:#14233a}.light #dial>circle:first-child{stroke:#14233a22}
+.light #week i{background:#8a6fe0}.light .night{color:#8a3b12}
+.light #meds .item,.light #list .item,.light #chat p{background:#14233a0d}.light #chat p.me{background:#b99bff40}
+.light iframe{border-color:#fff}.light footer{background:#14233a}
+.light #orb3d{filter:brightness(.7) saturate(1.6)}
+@media(max-width:600px){nav{position:static}#dock{left:8px;right:8px;bottom:8px;justify-content:center}#dock>*{font-size:.8rem;padding:6px 10px;min-height:40px;white-space:nowrap}}
+</style>
+</head>
+<body>
+<nav><b>💊 Dweyeti دوياتي</b><span><a href="#s1">Mes médicaments</a><a href="#s2">Pharmacies</a><a href="#s3">Sahbi</a></span></nav>
+<header><div><h1>Votre santé, avec un sahbi à vos côtés. 🌿</h1><div id="hello"></div>
+<p>Suivez vos médicaments, trouvez une pharmacie et parlez en derja.</p>
+<a class="btn go" href="#s2">📍 Trouver une pharmacie</a> <a class="btn" href="#s3">💬 Parler à Sahbi</a></div><svg viewBox="0 0 440 400" role="img" aria-label="Illustration de médicaments"><circle cx="220" cy="200" r="170" fill="#d5ddcd"/><circle cx="310" cy="110" r="80" fill="#ebd3d3"/><g transform="translate(210 150) rotate(-28) scale(1.3)"><rect x="-90" y="-36" width="180" height="72" rx="36" fill="#fffaf4"/><path d="M0-36H-54a36 36 0 000 72H0z" fill="#b4475a"/><rect x="-68" y="-25" width="130" height="10" rx="5" fill="#fff" opacity=".55"/></g><g transform="translate(270 285) rotate(22) scale(1)"><rect x="-90" y="-36" width="180" height="72" rx="36" fill="#fffaf4"/><path d="M0-36H-54a36 36 0 000 72H0z" fill="#53684a"/><rect x="-68" y="-25" width="130" height="10" rx="5" fill="#fff" opacity=".55"/></g><g transform="translate(110 270) rotate(-65) scale(0.7)"><rect x="-90" y="-36" width="180" height="72" rx="36" fill="#fffaf4"/><path d="M0-36H-54a36 36 0 000 72H0z" fill="#d98b6a"/><rect x="-68" y="-25" width="130" height="10" rx="5" fill="#fff" opacity=".55"/></g><circle cx="100" cy="120" r="30" fill="#fffaf4"/><path d="M80 120h40" stroke="#cfc7bb" stroke-width="4"/></svg></header>
+<main>
+<section id="now"><div><h2>⏰ Maintenant</h2><div id="next"></div><div class="row"><button class="go big" id="took">✅ J’ai pris</button><button id="later">😴 Dans 10 min</button></div></div>
+<svg id="dial" viewBox="-130 -130 260 260" role="img" aria-label="Horloge des prises du jour"></svg>
+<div><h2>📈 Ma semaine</h2><div id="week"></div></div></section>
+<section id="fam"><h2>👨‍👩‍👧 Ma famille</h2><input id="care" type="tel" placeholder="Téléphone d’un proche (ex. 22 123 456)">
+<div class="row"><a class="btn go" id="wa" target="_blank" rel="noopener">💬 Envoyer mes prises du jour sur WhatsApp</a><button id="exp">💾 Sauvegarder</button><button id="notif">🔔 Activer les rappels</button></div></section>
+
+
+<section id="s1"><h2>💊 Mes médicaments</h2><div id="meds"></div>
+<input id="n" placeholder="Nom du médicament"><div class="row"><input id="t" placeholder="Heures : 08:00, 20:00" style="flex:1"><input id="s" type="number" placeholder="Comprimés restants" style="flex:1"><input id="p" type="number" step="0.001" placeholder="Prix payé (DT)" style="flex:1"></div>
+<div class="row"><button class="go" id="add">➕ Ajouter</button><label class="btn">Importer ma sauvegarde<input type="file" id="imp" accept=".json" hidden></label></div>
+<small>Le prix est celui que vous notez. Confirmez le prix actuel auprès du pharmacien.</small></section>
+
+<section id="s2"><h2>🏥 Pharmacies près de vous</h2><div id="night" class="night"></div>
+<div class="row"><button class="go" id="gps">📍 Utiliser ma position</button></div>
+<input id="addr" placeholder="Ou tapez un quartier, une ville…"><button id="find">Chercher ici</button>
+<iframe id="map" title="Carte Google Maps" src="https://maps.google.com/maps?q=pharmacie+Tunis&output=embed"></iframe>
+<a class="btn" id="nl" target="_blank" rel="noopener">Pharmacies de nuit sur Google Maps</a>
+<div id="list"></div></section>
+
+<section id="s3"><h2>🤖 Sahbi, votre compagnon</h2><div id="chat" aria-live="polite"></div>
+<div class="row"><input id="msg" placeholder="Ahki m3aya… / Parlez-moi" style="flex:1"><button id="mic">🎙️ Parler</button><button class="go" id="send">Envoyer</button></div>
+<details><summary>Activer l’intelligence artificielle</summary><input id="key" type="password" placeholder="Clé API Gemini (aistudio.google.com)"><small>La clé reste dans ce navigateur. Vos messages sont envoyés à Google. La liste de vos médicaments n’est pas envoyée. N’écrivez pas d’informations de santé.</small></details>
+<small>Sahbi ne remplace ni médecin ni pharmacien. Urgence : SAMU 190.</small></section>
+</main>
+<footer>💚 Dweyeti. En cas d’urgence, appelez le SAMU au 190.</footer>
+<div id="dock"><a class="btn sos" href="tel:190">🚑 SAMU 190</a><button id="bigt">🔎 Grand texte</button><a class="btn" href="#s3">💬 Sahbi</a></div>
+<script>
+const $=id=>document.getElementById(id);
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}};
+const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
+const el=(tag,text,cls)=>{const e=document.createElement(tag);if(text)e.textContent=text;if(cls)e.className=cls;return e};
+const today=()=>new Date().toLocaleDateString('en-CA');
+let meds=load('meds',[]),pos=null,hist=[];
+
+function draw(){
+  $('meds').replaceChildren(...meds.map((m,i)=>{
+    const d=el('div','','item row'),done=m.done===today();
+    d.append(el('span',`${m.name} — ${(m.times||[]).join(', ')}${m.price?' — '+m.price+' DT':''}`));
+    const b=el('button',done?'Pris ✓':'Marquer pris',done?'go':'');
+    b.onclick=()=>{m.done=done?'':today();save('meds',meds);draw()};
+    const x=el('button','Supprimer');
+    x.onclick=()=>{meds.splice(i,1);save('meds',meds);draw()};
+    d.append(b,x);return d}));
+  if(!meds.length)$('meds').textContent='Ajoutez votre premier médicament.';
+}
+$('add').onclick=()=>{const name=$('n').value.trim();if(!name)return;
+  meds.push({name,times:$('t').value?[$('t').value]:[],price:$('p').value});save('meds',meds);draw();$('n').value=$('p').value=''};
+$('imp').onchange=async e=>{try{const j=JSON.parse(await e.target.files[0].text()),a=(j.data||j).medications;
+  if(!Array.isArray(a))throw 0;meds=a;save('meds',meds);draw()}catch{alert('Ce fichier ne contient pas de liste de médicaments.')}};
+
+const h=new Date().getHours(),late=h>=20||h<8;
+$('hello').textContent=late?'Msé lkhir, il est tard. Prenez soin de vous.':'Ahla bik, chnahwelek lyoum?';
+if(late)$('night').textContent='Il est tard : vérifiez la pharmacie de garde et appelez avant de vous déplacer.';
+const links=()=>$('nl').href='https://www.google.com/maps/search/'+encodeURIComponent('pharmacie de nuit')+(pos?`/@${pos[0]},${pos[1]},14z`:' Tunisie');
+
+const km=(a,b)=>{const r=Math.PI/180,x=(b[1]-a[1])*r*Math.cos((a[0]+b[0])*r/2),y=(b[0]-a[0])*r;return Math.hypot(x,y)*6371};
+async function show(lat,lon){
+  pos=[lat,lon];links();
+  $('map').src=`https://maps.google.com/maps?q=pharmacie&ll=${lat},${lon}&z=15&output=embed`;
+  $('list').textContent='Recherche des pharmacies…';
+  try{
+    const q=`[out:json];nwr[amenity=pharmacy](around:3000,${lat},${lon});out center;`;
+    const j=await(await fetch('https://overpass-api.de/api/interpreter',{method:'POST',body:new URLSearchParams({data:q})})).json();
+    const a=j.elements.map(e=>{const p=[e.lat??e.center.lat,e.lon??e.center.lon];return{p,t:e.tags,d:km(pos,p)}}).sort((x,y)=>x.d-y.d).slice(0,8);
+    $('list').replaceChildren(...a.map(f=>{
+      const d=el('div','','item row');
+      d.append(el('span',`${f.t.name||'Pharmacie'} — ${f.d.toFixed(1)} km${f.t.opening_hours==='24/7'?' — ouverte 24h/24':''}`));
+      const g=el('a','M’y guider','btn');g.target='_blank';g.rel='noopener';
+      g.href=`https://www.google.com/maps/dir/?api=1&origin=${lat},${lon}&destination=${f.p}`;
+      d.append(g);return d}));
+    if(!a.length)$('list').textContent='Aucune pharmacie répertoriée à moins de 3 km. Regardez la carte.';
+  }catch{$('list').textContent='La liste n’a pas pu être chargée. Utilisez la carte ou réessayez.'}
+}
+$('gps').onclick=()=>navigator.geolocation.getCurrentPosition(p=>show(p.coords.latitude,p.coords.longitude),()=>$('list').textContent='Position refusée ou indisponible. Tapez votre quartier.');
+$('find').onclick=async()=>{const v=$('addr').value.trim();if(!v)return;
+  try{const r=await(await fetch('https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=tn&q='+encodeURIComponent(v))).json();
+  r[0]?show(+r[0].lat,+r[0].lon):$('list').textContent='Lieu introuvable. Essayez avec la ville.'}catch{$('list').textContent='Recherche impossible. Vérifiez la connexion.'}};
+
+
+ 
+let say=(text,me)=>{$('chat').append(el('p',text,me?'me':''));$('chat').scrollTop=1e9};
+
+function offline(t){
+  if(/urgence|mal à la poitrine|respire|malaise/i.test(t))return'Appelez tout de suite le SAMU au 190.';
+  if(/blague|nokta|نكتة|dha7|ضحك/i.test(t))return'Le médecin : « Prenez ce comprimé avec un grand verre d’eau. » Le patient : « Docteur, le verre ne passe pas ! » 😄';
+  if(/dw[ée]|m[ée]dic|دوا/i.test(t))return meds.length?'Vos médicaments : '+meds.map(m=>m.name+' '+(m.times||[]).join(', ')).join(' ; '):'Votre liste est vide.';
+  return'Ahla! Je peux lire vos médicaments ou raconter une blague. Pour discuter librement, activez l’intelligence artificielle ci-dessous.';
+}
+async function send(){
+  const t=$('msg').value.trim();if(!t)return;$('msg').value='';say(t,true);
+  const key=$('key').value.trim();if(!key)return say(offline(t));
+  hist.push({role:'user',parts:[{text:t}]});
+  const sys=`Tu es Sahbi, compagnon chaleureux et drôle d'un patient en Tunisie. Comprends la derja (arabe ou arabizi) et réponds en derja en lettres arabes, ou en français si on te parle français. Phrases courtes, un peu d'humour, jamais sur un symptôme grave. Ne prescris rien, ne change aucune dose, renvoie au médecin ou pharmacien. Urgence : SAMU 190. N'invente ni prix ni pharmacie de garde. Tu n’as pas accès à la liste des médicaments du patient.`;
+  try{
+    const r=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({systemInstruction:{parts:[{text:sys}]},contents:hist.slice(-12)})});
+    const j=await r.json(),a=j.candidates[0].content.parts.map(p=>p.text||'').join('');
+    hist.push({role:'model',parts:[{text:a}]});say(a);
+  }catch{hist.pop();say('Je n’arrive pas à joindre Gemini. Vérifiez le serveur et la connexion. Urgence : SAMU 190.')}
+}
+$('send').onclick=send;$('msg').onkeydown=e=>{if(e.key==='Enter')send()};
+$('key').value=load('key','');$('key').onchange=()=>save('key',$('key').value.trim());
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+$('mic').onclick=()=>{if(!SR)return say('Ce navigateur ne gère pas la voix. Essayez Chrome.');
+  const r=new SR();r.lang='ar-TN';r.onresult=e=>{$('msg').value=e.results[0][0].transcript;send()};
+  r.onerror=()=>say('Je n’ai pas entendu. Autorisez le micro et réessayez.');r.start()};
+links();draw();
+
+const tm=()=>new Date().toTimeString().slice(0,5);
+const taken=(m,t,d=today())=>(m.log?.[d]||[]).includes(t);
+const doses=()=>meds.flatMap(m=>(m.times||[]).map(t=>({m,t}))).sort((a,b)=>a.t.localeCompare(b.t));
+const pending=()=>doses().find(x=>!taken(x.m,x.t));
+function take(x){if(!x||taken(x.m,x.t))return false;(x.m.log??={})[today()]=[...(x.m.log[today()]||[]),x.t];if(x.m.remainingPills>0)x.m.remainingPills--;save('meds',meds);draw();return true}
+draw=function(){
+  $('meds').replaceChildren(...meds.map((m,i)=>{const d=el('div','','item row');
+    d.append(el('span',`💊 ${m.name} ${m.dose||''} — ${(m.times||[]).join(', ')}${m.price?' — '+m.price+' DT':''}${m.remainingPills!=null?` — reste ${m.remainingPills}${m.remainingPills<=5?' ⚠️ à racheter':''}`:''}`));
+    const x=el('button','🗑️ Supprimer');x.onclick=()=>{if(confirm('Supprimer '+m.name+' ?')){meds.splice(i,1);save('meds',meds);draw()}};d.append(x);return d}));
+  const n=pending();
+  $('next').textContent=n?`${n.t<tm()?'⚠️ En retard':'Prochaine prise'} : ${n.m.name} à ${n.t}`:doses().length?'🎉 Tout est pris, ya3tik essa7a !':'Ajoutez un médicament avec ses heures.';
+  $('took').disabled=!n;
+  $('dial').innerHTML='<circle r="100" fill="none" stroke="#ffffff30" stroke-width="16"/>'+doses().map(({m,t})=>{const[a,b]=t.split(':').map(Number),r=(a+b/60)/24*2*Math.PI;return`<circle cx="${100*Math.sin(r)}" cy="${-100*Math.cos(r)}" r="11" fill="${taken(m,t)?'#9fbf8a':'#e8a0a8'}"/>`}).join('')+'<text text-anchor="middle" font-size="34" y="10">'+tm()+'</text><text text-anchor="middle" y="-112">0 h</text><text text-anchor="middle" y="125">12 h</text>';
+  $('week').replaceChildren(...[6,5,4,3,2,1,0].map(k=>{const day=new Date();day.setDate(day.getDate()-k);const id=day.toLocaleDateString('en-CA'),c=el('div'),bar=el('i'),n=doses().filter(x=>taken(x.m,x.t,id)).length;bar.style.height=(n/(doses().length||1)*120)+'px';c.append(bar,el('small',day.toLocaleDateString('fr',{weekday:'short'})+' '+n));return c}));
+  let num=$('care').value.replace(/\D/g,'');if(num.length===8)num='216'+num;
+  $('wa').href=`https://wa.me/${num}?text=`+encodeURIComponent('Mes prises du jour :\n'+doses().map(x=>`${taken(x.m,x.t)?'✅':'⬜'} ${x.t} ${x.m.name}`).join('\n'));
+};
+$('add').onclick=()=>{const name=$('n').value.trim(),times=$('t').value.match(/([01]?\d|2[0-3])[:h][0-5]\d/g);
+  if(!name||!times)return alert('Écrivez le nom et une heure, par exemple 08:00');
+  meds.push({name,times:times.map(t=>t.replace('h',':').padStart(5,'0')),price:$('p').value,remainingPills:$('s').value?+$('s').value:null});save('meds',meds);draw();['n','t','p','s'].forEach(i=>$(i).value='')};
+$('took').onclick=()=>{if(take(pending()))say('Bravo ! Prise enregistrée 👏')};
+let snooze;$('later').onclick=()=>{const n=pending();if(!n)return;clearTimeout(snooze);snooze=setTimeout(()=>remind(n),600000);say('D’accord, je vous le rappelle dans 10 minutes.')};
+function remind(x){if(taken(x.m,x.t))return;const s=`C’est l’heure de ${x.m.name}`;say(s);if(window.Notification&&Notification.permission==='granted')new Notification('Dweyeti 💊',{body:s})}
+let last='';setInterval(()=>{const t=tm();if(t!==last){last=t;doses().filter(x=>x.t===t).forEach(remind);draw()}},15000);
+$('notif').onclick=()=>window.Notification&&Notification.requestPermission().then(r=>say(r==='granted'?'Rappels activés. Gardez cette page ouverte.':'Notifications refusées.'));
+$('care').value=load('care','');$('care').oninput=()=>{save('care',$('care').value);draw()};
+$('exp').onclick=()=>{const a=el('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({medications:meds})],{type:'application/json'}));a.download='dweyeti.json';a.click()};
+$('bigt').onclick=()=>document.body.classList.toggle('xl');
+const chatSend=send;send=async function(){const t=$('msg').value.trim();
+  if(/^(j.?ai pris|khdhit|خذيت)/i.test(t)){$('msg').value='';say(t,true);const n=pending();return say(n&&confirm(`Confirmer : ${n.m.name} de ${n.t} pris ?`)&&take(n)?'C’est noté 👏':'Rien n’a été enregistré.')}
+  return chatSend()};
+$('send').onclick=send;draw();
+
+const holo=el('div');holo.id='holo';holo.setAttribute('role','tooltip');document.body.append(holo);
+const tips=[['#meds .item','💊 Fiche médicament'],['#list .item','🏥 Pharmacie'],['#dial circle[r="11"]','🕐 Prise'],['#took','✅ J’ai pris','Enregistre la prochaine prise et met à jour le stock.'],['#gps','📍 Autour de moi','Cherche les pharmacies à moins de 3 km.'],['#mic','🎙️ Parlez à Sahbi','Dites « khdhit » après votre médicament.'],['#wa','💬 Ma famille','Prépare le résumé du jour pour un proche.'],['.sos','🚑 Urgence','Appelle le SAMU au 190.'],['header svg','🌿 Dweyeti','Vos médicaments, vos pharmacies et Sahbi.']];
+function info(t){for(const[s,title,text]of tips){const e=t.closest?.(s);if(!e)continue;
+  if(s.startsWith('#dial')){const i=[...$('dial').querySelectorAll('circle[r="11"]')].indexOf(e),x=doses()[i];return x&&[title,`${x.m.name} à ${x.t} — ${taken(x.m,x.t)?'prise ✅':'à prendre'}`]}
+  return[title,text||e.querySelector('span')?.textContent||'']}}
+function float(t,x,y){const d=info(t);holo.classList.toggle('on',!!d);if(!d)return;
+  holo.replaceChildren(el('b',d[0]),el('span',d[1]));
+  holo.style.left=Math.max(8,Math.min(x+18,innerWidth-290))+'px';holo.style.top=Math.max(8,Math.min(y+18,innerHeight-holo.offsetHeight-12))+'px'}
+addEventListener('pointermove',e=>float(e.target,e.clientX,e.clientY));
+addEventListener('focusin',e=>{const r=e.target.getBoundingClientRect();float(e.target,r.left,r.bottom)});
+addEventListener('scroll',()=>holo.classList.remove('on'));
+
+const L=[["Votre santé, avec un sahbi à vos côtés.", "Your health, with a friend by your side.", "صحتك، ومعك صديق.", "صحتك، ومعاك صاحبك."], ["Suivez vos médicaments, trouvez une pharmacie et parlez en derja.", "Track your medicines, find a pharmacy and chat in Derja.", "تابع أدويتك، اعثر على صيدلية وتحدث بالدارجة.", "تبّع دواياتك، لقّى فرمسي واحكي بالدارجة."], ["Trouver une pharmacie", "Find a pharmacy", "ابحث عن صيدلية", "لوّج على فرمسي"], ["Parler à Sahbi", "Talk to Sahbi", "تحدث إلى صاحبي", "احكي مع صاحبي"], ["Mes médicaments", "My medicines", "أدويتي", "دواياتي"], ["Pharmacies près de vous", "Pharmacies near you", "صيدليات بالقرب منك", "الفرمسيات القراب ليك"], ["Sahbi, votre compagnon", "Sahbi, your companion", "صاحبي، رفيقك", "صاحبي، ونيسك"], ["Ma famille", "My family", "عائلتي", "عايلتي"], ["Ma semaine", "My week", "أسبوعي", "جمعتي"], ["Maintenant", "Now", "الآن", "توا"], ["J’ai pris", "Taken", "تناولته", "خذيتو"], ["Dans 10 min", "In 10 min", "بعد 10 دقائق", "مبعد 10 دقايق"], ["Prochaine prise", "Next dose", "الجرعة القادمة", "الدوا الجاي"], ["En retard", "Late", "متأخر", "مأخّر"], ["Tout est pris, ya3tik essa7a !", "All doses taken, well done!", "تناولت كل الأدوية، أحسنت!", "خذيت الكل، يعطيك الصحة!"], ["Ajoutez un médicament avec ses heures.", "Add a medicine and its times.", "أضف دواء وأوقاته.", "زيد دوا ووقتاشو."], ["Nom du médicament", "Medicine name", "اسم الدواء", "اسم الدوا"], ["Heures : 08:00, 20:00", "Times: 08:00, 20:00", "الأوقات: 08:00, 20:00", "الأوقات: 08:00, 20:00"], ["Comprimés restants", "Pills left", "الحبوب المتبقية", "قداش مازال حبة"], ["Prix payé (DT)", "Price paid (TND)", "السعر المدفوع (د.ت)", "قداش خلصت (د.ت)"], ["Importer ma sauvegarde", "Import my backup", "استيراد النسخة الاحتياطية", "رجّع النسخة"], ["Le prix est celui que vous notez. Confirmez le prix actuel auprès du pharmacien.", "This is the price you entered. Check today’s price with the pharmacist.", "هذا السعر الذي سجلته. تأكد من السعر الحالي لدى الصيدلي.", "هذا السوم اللي كتبتو. أسأل الفرمسيان على سوم اليوم."], ["Ajouter", "Add", "إضافة", "زيد"], ["Supprimer", "Delete", "حذف", "فسّخ"], ["reste", "left:", "المتبقي", "مازال"], ["à racheter", "buy more", "يجب شراؤه", "لازم تشري"], ["Utiliser ma position", "Use my location", "استخدم موقعي", "استعمل بلاصتي"], ["Ou tapez un quartier, une ville…", "Or type a district or city…", "أو اكتب حيا أو مدينة…", "ولا اكتب حومة ولا مدينة…"], ["Chercher ici", "Search here", "ابحث هنا", "لوّج هوني"], ["Pharmacies de nuit sur Google Maps", "Night pharmacies on Google Maps", "الصيدليات الليلية على خرائط Google", "فرمسيات الليل على Google Maps"], ["M’y guider", "Directions", "دلني على الطريق", "وصّلني"], ["Téléphone d’un proche (ex. 22 123 456)", "Relative’s phone (e.g. 22 123 456)", "هاتف أحد الأقارب", "نومرو قريبك"], ["Envoyer mes prises du jour sur WhatsApp", "Send today’s doses on WhatsApp", "أرسل جرعات اليوم عبر واتساب", "ابعث دوايات اليوم في واتساب"], ["Sauvegarder", "Save backup", "حفظ نسخة", "خبّي نسخة"], ["Activer les rappels", "Enable reminders", "تفعيل التذكيرات", "شعّل التفكير"], ["Ajouter au calendrier", "Add to calendar", "أضف إلى التقويم", "زيدهم في الروزنامة"], ["Envoyer", "Send", "إرسال", "ابعث"], ["Parler", "Speak", "تكلم", "احكي"], ["Activer l’intelligence artificielle", "Enable artificial intelligence", "تفعيل الذكاء الاصطناعي", "شعّل الذكاء الاصطناعي"], ["La clé reste dans ce navigateur. Vos messages sont envoyés à Google. La liste de vos médicaments n’est pas envoyée. N’écrivez pas d’informations de santé.", "The key stays in this browser. Your messages are sent to Google. Your medicine list is not sent. Do not write health information.", "يبقى المفتاح في المتصفح. ترسل رسائلك إلى Google، ولا ترسل قائمة أدويتك. لا تكتب معلومات صحية.", "المفتاح يقعد في المتصفح. ميساجاتك يتبعثو لـ Google، وقائمة دواياتك ما تتبعثش. ما تكتبش معلومات على صحتك."], ["Sahbi ne remplace ni médecin ni pharmacien. Urgence : SAMU 190.", "Sahbi does not replace a doctor or pharmacist. Emergency: SAMU 190.", "صاحبي لا يعوض الطبيب أو الصيدلي. للطوارئ: 190.", "صاحبي ما يعوضش الطبيب ولا الفرمسيان. استعجالي: 190."], ["Grand texte", "Large text", "خط كبير", "كتيبة كبيرة"], ["En cas d’urgence, appelez le SAMU au 190.", "In an emergency, call SAMU on 190.", "في الطوارئ اتصل بالرقم 190.", "كان فما استعجالي كلم 190."]].sort((a,b)=>b[0].length-a[0].length);
+let lang=load('lang',0);
+const tr=s=>lang?L.reduce((o,r)=>o.split(r[0]).join(r[lang]),s):s;
+function node(n){if(n.parentElement?.closest('#chat,script,style,select'))return;
+  if(n.nodeValue!==n._out)n._fr=n.nodeValue;n._out=tr(n._fr);if(n.nodeValue!==n._out)n.nodeValue=n._out}
+function walk(r){if(r.nodeType===3)return node(r);const w=document.createTreeWalker(r,4);let n;while(n=w.nextNode())node(n)}
+const sel=el('select');sel.setAttribute('aria-label','Langue');['Français','English','العربية','الدارجة'].forEach((x,i)=>sel.add(new Option(x,i)));sel.value=lang;document.querySelector('nav').append(sel);
+const cal=el('button','📅 Ajouter au calendrier');$('notif').after(cal);
+function apply(){walk(document.body);document.querySelectorAll('input[placeholder]').forEach(i=>{i.dataset.fr??=i.placeholder;i.placeholder=tr(i.dataset.fr)});document.documentElement.dir=lang>1?'rtl':'ltr';document.documentElement.lang=['fr','en','ar','ar-TN'][lang]}
+sel.onchange=()=>{lang=+sel.value;save('lang',lang);apply()};
+new MutationObserver(ms=>ms.forEach(m=>m.type==='characterData'?node(m.target):m.addedNodes.forEach(walk))).observe(document.body,{subtree:true,childList:true,characterData:true});
+const ask=window.confirm.bind(window),warn=window.alert.bind(window);window.confirm=s=>ask(tr(s));window.alert=s=>warn(tr(s));
+cal.onclick=()=>{const list=doses();if(!list.length)return alert('Ajoutez un médicament avec ses heures.');
+  const day=today().replace(/-/g,''),clean=s=>s.replace(/[\\;,]/g,' ').replace(/[\r\n]+/g,' ');
+  const ev=list.map(({m,t},i)=>['BEGIN:VEVENT',`UID:dweyeti-${i}-${t.replace(':','')}@local`,`DTSTAMP:${day}T000000Z`,`DTSTART:${day}T${t.replace(':','')}00`,'DURATION:PT10M','RRULE:FREQ=DAILY',`SUMMARY:💊 ${clean(m.name)}`,'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:Dweyeti','TRIGGER:PT0M','END:VALARM','END:VEVENT'].join('\r\n'));
+  const a=el('a');a.href=URL.createObjectURL(new Blob([['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Dweyeti//FR',...ev,'END:VCALENDAR'].join('\r\n')],{type:'text/calendar'}));a.download='dweyeti.ics';a.click()};
+addEventListener('pointerdown',e=>{if(e.pointerType==='touch'){float(e.target,e.clientX,e.clientY);setTimeout(()=>holo.classList.remove('on'),2500)}});
+apply();
+
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const cv=el('canvas');cv.id='orb3d';cv.width=cv.height=600;cv.setAttribute('role','img');cv.setAttribute('aria-label','Gélule 3D');document.querySelector('header svg').replaceWith(cv);
+const pts=Array.from({length:900},(_,i)=>{const v=-1+2*(i+.5)/900,a=i*2.39996,y=v*210,c=Math.max(0,Math.abs(y)-110),r=Math.sqrt(Math.max(0,10000-c*c));return[r*Math.cos(a),y,r*Math.sin(a)]});
+let mx=0;addEventListener('pointermove',e=>mx=e.clientX/innerWidth-.5);
+const g=cv.getContext('2d');
+function frame(t){const a=still?.6:t/1800+mx*2;g.clearRect(0,0,600,600);
+  for(const[x,y,z]of pts){const X=x*Math.cos(a)-z*Math.sin(a),Z=x*Math.sin(a)+z*Math.cos(a),k=600/(600+Z),Y=y*.94-X*.34,W=X*.94+y*.34;
+    g.globalAlpha=Math.min(1,Math.max(.15,k-.5));g.fillStyle=y<0?'#6ff5e0':'#d29bff';g.beginPath();g.arc(300+W*k*1.15,300+Y*k*1.15,3.2*k,0,7);g.fill()}
+  g.globalAlpha=.4;g.strokeStyle='#8ffff0';g.beginPath();g.ellipse(300,300,270,70,still?0:t/4000,0,7);g.stroke();
+  if(!still)requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+if(!still)document.querySelectorAll('section').forEach(s=>{s.onpointermove=e=>{if(e.pointerType!=='mouse'||e.target.closest('input,button,a,#chat'))return;const r=s.getBoundingClientRect();s.style.transform=`rotateY(${(e.clientX-r.left)/r.width*4-2}deg) rotateX(${2-(e.clientY-r.top)/r.height*4}deg)`};s.onpointerleave=()=>s.style.transform=''});
+
+const th=el('button');document.querySelector('nav').append(th);
+let light=load('light',true);
+function theme(){document.body.classList.toggle('light',light);th.textContent=light?'🌙':'☀️';th.setAttribute('aria-label',light?'Mode sombre':'Mode clair')}
+th.onclick=()=>{light=!light;save('light',light);theme()};theme();
+
+const aiSend=send;
+send=async function(){const t=$('msg').value.trim();if(!t)return;
+  const grave=/urgence|poitrine|respir|malaise|évanoui|saigne|convuls|paralys|suicid|surdos|صدري|نتنفس|نفسي ضيق|دايخ|استعجالي|طوارئ|sadri|netnafes|dayekh/i;
+  const dose=/dose|combien|doubl|oubli|arr[êe]ter|m[ée]langer|posologie|overdose|9adech|qadech|nsit|قداش|نسيت|جرعة|نوقف|نزيد/i;
+  const fixed=grave.test(t)?'Cela peut être urgent. Appelez tout de suite le SAMU au 190. كلم 190 توا.':dose.test(t)?'Je ne peux pas conseiller sur les doses. Ne changez rien et appelez votre médecin ou pharmacien. ما تبدّل شي، اسأل الطبيب ولا الفرمسيان.':'';
+  if(fixed){$('msg').value='';say(t,true);return say(fixed)}
+  if($('key').value.trim()&&!load('consent',false)){
+    if(confirm('Vos messages seront envoyés à Google pour répondre. N’écrivez pas d’informations de santé. Acceptez-vous ?'))save('consent',true);
+    else{$('msg').value='';say(t,true);return say(offline(t))}}
+  if(/dw[ée]|m[ée]dic|دوا/i.test(t)||meds.some(m=>t.toLowerCase().includes(m.name.toLowerCase()))){$('msg').value='';say(t,true);return say(offline('medicament'))}
+  return aiSend()};
+$('send').onclick=send;
+
+$('took').onclick=()=>{const n=pending();if(!n)return;
+  if(confirm(`${n.m.name} — ${n.t}${n.t>tm()?' (pas encore l’heure)':''}. Confirmer la prise ?`)&&take(n))say('Bravo ! Prise enregistrée 👏')};
+$('imp').onchange=async e=>{try{const j=JSON.parse(await e.target.files[0].text()),d=j.data||j,a=d.medications;
+  if(!Array.isArray(a)||!a.length||!a.every(m=>typeof m?.name==='string'&&Array.isArray(m.times)&&m.times.every(t=>/^([01]\d|2[0-3]):[0-5]\d$/.test(t))))throw 0;
+  if(meds.length&&!confirm('Remplacer votre liste actuelle ?'))return;
+  for(const l of d.logs||[]){const m=a.find(x=>x.id===l.medicationId);if(m){(m.log??={});m.log[l.date]=[...new Set([...(m.log[l.date]||[]),l.time])]}}
+  meds=a;save('meds',meds);draw()}catch{alert('Ce fichier n’est pas une sauvegarde valide.')}finally{e.target.value=''}};
+$('key').value='serveur';$('key').closest('details').hidden=true;try{localStorage.removeItem('key')}catch{}
+</script>
+<script>
+(()=>{
+const box=el('div','','row'),on=el('button'),again=el('button','🔁 Réécouter'),stop=el('button','⏹️ Arrêter'),state=el('span');
+state.setAttribute('role','status');box.append(on,again,stop,state);$('chat').before(box);
+let enabled=load('voix',true),last='',audio=null,ctl=null,run=0;
+const label=()=>on.textContent=enabled?'🔊 Voix activée':'🔇 Voix coupée';
+const status=s=>{state.textContent=s;document.body.classList.toggle('talk',s.includes('parle'))};
+function halt(){run++;ctl?.abort();audio?.pause();audio=null;window.speechSynthesis?.cancel();status('')}
+const PREF={fr:['audrey','aurélie','thomas','amélie','marie','google français'],en:['ava','zoe','samantha','daniel','karen','google us english','google uk english'],ar:['majed','maged','mariam','laila','tarik']};
+const langOf=t=>/[\u0600-\u06FF]/.test(t)?'ar':/[éèêàùçôîœ]|\b(le|la|les|je|tu|vous|est|une|des|pas|pour|bonjour|merci|votre|mes)\b/i.test(t)?'fr':'en';
+function bestVoice(l){const v=speechSynthesis.getVoices().filter(x=>x.lang.toLowerCase().startsWith(l));
+  const score=x=>{const n=x.name.toLowerCase(),i=PREF[l].findIndex(p=>n.startsWith(p));return(/premium|enhanced|améliorée|siri|natural/.test(n)?100:0)+(i<0?0:50-i)};
+  return v.sort((a,b)=>score(b)-score(a))[0]}
+window.speechSynthesis?.getVoices();
+function browser(text,note=''){if(!window.speechSynthesis)return status(note||'Voix indisponible.');
+  const l=langOf(text),u=new SpeechSynthesisUtterance(text.replace(/\p{Extended_Pictographic}/gu,'')),my=run,v=bestVoice(l);
+  u.lang=v?v.lang:{fr:'fr-FR',en:'en-US',ar:'ar-SA'}[l];if(v)u.voice=v;u.rate=.95;
+  status(note);u.onstart=()=>my===run&&status('🗣️ Sahbi parle '+note);u.onend=()=>my===run&&status(note);speechSynthesis.speak(u)}
+async function speak(text){halt();const my=run;
+  const private_=meds.some(m=>m.name&&text.toLowerCase().includes(m.name.toLowerCase()));
+  if(private_||!/[\u0600-\u06FF]/.test(text))return browser(text);
+  status('⏳ Sahbi prépare sa voix…');ctl=new AbortController();
+  try{const r=await fetch('/api/tts',{method:'POST',signal:ctl.signal,headers:{'Content-Type':'application/json'},body:JSON.stringify({text})});
+    if(!r.ok)throw 0;const url=URL.createObjectURL(await r.blob());if(my!==run)return;
+    audio=new Audio(url);audio.onplaying=()=>status('🗣️ Sahbi parle');audio.onended=()=>status('');
+    await audio.play().catch(()=>status('Cliquez sur « Réécouter » pour entendre.'))}
+  catch{if(my===run)browser(text,'(voix tunisienne indisponible)')}}
+say=function(text,me){$('chat').append(el('p',text,me?'me':''));$('chat').scrollTop=1e9;if(me)return;last=text;if(enabled)speak(text)};
+on.onclick=()=>{enabled=!enabled;save('voix',enabled);if(!enabled)halt();label()};
+again.onclick=()=>last&&speak(last);stop.onclick=halt;label();
+})();
+</script>
+<script>
+/* Appel de rappel : sonne 15 min après une prise non confirmée (page ouverte). */
+(()=>{
+const DELAI=15, cache=new Map(), appeles=new Set();
+const phrase=n=>`عسلامة، راك نسيت دواك: ${n}. Vous avez oublié votre médicament : ${n}. You forgot your medicine: ${n}. لقد نسيت دواءك: ${n}.`;
+let file=Promise.resolve(), son=null, sonnerie=null, ctx=null;
+function preparer(nom){ // prépare la voix à l'avance, une phrase à la fois
+  if(!cache.has(nom)){const e={url:null};cache.set(nom,e);
+    file=file.then(async()=>{try{const r=await fetch('/api/tts',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:phrase(nom)})});
+      if(!r.ok)throw 0;e.url=URL.createObjectURL(await r.blob())}catch{cache.delete(nom)}})}
+}
+const box=document.createElement('div');
+box.setAttribute('role','alertdialog');
+box.style.cssText='display:none;position:fixed;inset:0;z-index:999;background:#14233af2;color:#fff;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center';
+box.innerHTML='<div style="font-size:64px">📞</div><h2 style="margin:0">Sahbi vous appelle</h2><p id="ap-nom" style="font-size:1.3em"></p><p id="ap-etat"></p><button class="go big" id="ap-rep">Répondre</button><button id="ap-pris">✅ J’ai pris</button><button id="ap-fin">Raccrocher</button><small>Ne doublez jamais une dose. En cas de doute, demandez à votre pharmacien.</small>';
+document.body.append(box);
+const q=id=>box.querySelector(id);
+const silence=()=>{clearInterval(sonnerie);son?.pause();window.speechSynthesis?.cancel()};
+const fermer=()=>{silence();box.style.display='none'};
+function bip(){try{ctx??=new AudioContext();ctx.resume();const o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=880;g.gain.value=.15;o.connect(g).connect(ctx.destination);o.start();o.stop(ctx.currentTime+.6)}catch{}}
+function secours(nom){q('#ap-etat').textContent='Voix de l’appareil (votre voix n’est pas encore prête)';
+  for(const[l,t]of[['ar-SA',`راك نسيت دواك ${nom}`],['fr-FR',`Vous avez oublié votre médicament : ${nom}`],['en-US',`You forgot your medicine: ${nom}`]]){const u=new SpeechSynthesisUtterance(t);u.lang=l;window.speechSynthesis?.speak(u)}}
+function appeler(x){
+  silence();const nom=x.m.name;preparer(nom);
+  q('#ap-nom').textContent=`Vous avez oublié : ${nom} (${x.t})`;q('#ap-etat').textContent='';
+  q('#ap-rep').onclick=()=>{silence();const e=cache.get(nom);
+    if(!e?.url)return secours(nom);
+    son=new Audio(e.url);q('#ap-etat').textContent='🗣️ Sahbi parle';son.play().catch(()=>secours(nom))};
+  q('#ap-pris').onclick=()=>{take(x);fermer()};
+  q('#ap-fin').onclick=fermer;
+  box.style.display='flex';bip();sonnerie=setInterval(bip,1500);setTimeout(()=>clearInterval(sonnerie),30000);
+}
+setInterval(()=>{
+  const d=new Date(),min=d.getHours()*60+d.getMinutes();
+  for(const x of doses()){
+    preparer(x.m.name);
+    const[h,m]=x.t.split(':').map(Number),retard=min-(h*60+m),id=today()+x.m.name+x.t;
+    if(retard>=DELAI&&retard<DELAI+60&&!taken(x.m,x.t)&&!appeles.has(id)&&box.style.display==='none'){appeles.add(id);appeler(x)}
+  }
+},10000);
+const essai=document.createElement('button');essai.textContent='📞 Tester l’appel';
+essai.onclick=()=>{const x=doses()[0];x?appeler(x):alert('Ajoutez d’abord un médicament.')};
+document.getElementById('notif').after(essai);
+})();
+</script>
+</body>
+</html>
